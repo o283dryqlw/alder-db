@@ -1,0 +1,8 @@
+[package]
+name = "alder-db"
+version = "0.1.0"
+edition = "2021"
+description = "Copy-on-write B-tree page store with crash-injection tests"
+license = "MIT"
+
+[dependencies]
