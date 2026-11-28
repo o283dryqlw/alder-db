@@ -51,6 +51,7 @@ cargo run --release --example probe -- 200000
 src/page.rs   4 KiB page encoding, checksum, split helpers
 src/pager.rs  Pager trait, in-memory backend with write budget and snapshots
 src/btree.rs  search, insertion with path copying, scan, invariant check
+src/load/bulk.rs  sorted-run loader: one write per page, meta still last
 tests/crash.rs budget sweep: every crash point, then reopen and verify
 examples/probe.rs  bulk fill reporting depth and check status
 ```
