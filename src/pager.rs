@@ -18,6 +18,8 @@ pub enum Error {
     /// Write budget exhausted: the simulated crash point.
     Crash,
     Missing(PageId),
+    /// Input pairs were not strictly increasing; index of the first offender.
+    Unsorted(usize),
     Checksum(PageId),
 }
 
@@ -56,6 +58,12 @@ impl MemoryPager {
     /// Deep copy for replaying a crash from the surviving bytes.
     pub fn snapshot(&self) -> Self {
         self.clone()
+    }
+
+    /// Same bytes, duplicate writes allowed again (recovery reads).
+    pub fn without_budget(mut self) -> Self {
+        self.budget = None;
+        self
     }
 
     fn charge(&mut self) -> Result<(), Error> {
