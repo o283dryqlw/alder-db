@@ -25,8 +25,10 @@
 //! ```
 
 pub mod btree;
+pub mod load;
 pub mod page;
 pub mod pager;
 
 pub use btree::Tree;
+pub use load::bulk_load;
 pub use pager::{Error, MemoryPager, PageId, Pager};
